@@ -1,5 +1,8 @@
 {
   "data_dir": "data",
-  "urls_file": "urls.csv",
-  "extraction_instructions_file": "extraction_instructions.txt"
+  "urls_file": "config/urls.csv",
+  "db_backends": ["sqlite"],
+  "sqlite_db_path": "database/food.db",
+  "ocr_model": "deepseek-ocr:latest",
+  "enable_image_ocr": false
 }

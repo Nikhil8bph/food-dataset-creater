@@ -6,7 +6,7 @@ from typing import Optional, List
 
 
 class Settings:
-    def __init__(self, config_path: str = "config.json"):
+    def __init__(self, config_path: str = "config/config.json"):
         self.config = self._load_config(config_path)
     
     def _load_config(self, config_path: str) -> dict:
