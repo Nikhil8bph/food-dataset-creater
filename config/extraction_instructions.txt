@@ -1,0 +1,19 @@
+Extract food items with their nutritional information including calories,
+protein, carbohydrates, and fats per 100g or 100ml.
+
+Return as JSON compatible with this schema:
+
+FoodDataset:
+  foods: list of FoodNutrition
+
+FoodNutrition:
+  - name: string
+  - calories: number
+  - protein: number
+  - carbs: number
+  - fats: number
+  - unit: string (100g or 100ml)
+
+You may either return:
+- a JSON object: {"foods": [ ... ]}  OR
+- a JSON array: [ ... ] (just the list of food objects)

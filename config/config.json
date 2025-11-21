@@ -1,0 +1,5 @@
+{
+  "data_dir": "data",
+  "urls_file": "urls.csv",
+  "extraction_instructions_file": "extraction_instructions.txt"
+}
