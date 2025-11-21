@@ -1,19 +1,38 @@
-Extract food items with their nutritional information including calories,
-protein, carbohydrates, and fats per 100g or 100ml.
+Extract food items with their nutritional information per 100g or 100ml.
 
 Return as JSON compatible with this schema:
 
-FoodDataset:
-  foods: list of FoodNutrition
+{
+  "name": string (required),
+  "brand": string or null,
+  "category": string or null,
+  "description": string or null,
+  "serving_size": number (default 100),
+  "serving_unit": "g" or "ml",
+  
+  "calories": number (required, kcal),
+  "protein_g": number (required, grams),
+  "carbs_g": number (required, grams),
+  "fat_g": number (required, grams),
+  
+  "fiber_g": number or null (grams),
+  "sugar_g": number or null (grams),
+  "saturated_fat_g": number or null (grams),
+  "trans_fat_g": number or null (grams),
+  "cholesterol_mg": number or null (milligrams),
+  "sodium_mg": number or null (milligrams),
+  
+  "vitamin_a_mcg": number or null (micrograms),
+  "vitamin_c_mg": number or null (milligrams),
+  "vitamin_d_mcg": number or null (micrograms),
+  "calcium_mg": number or null (milligrams),
+  "iron_mg": number or null (milligrams),
+  "potassium_mg": number or null (milligrams)
+}
 
-FoodNutrition:
-  - name: string
-  - calories: number
-  - protein: number
-  - carbs: number
-  - fats: number
-  - unit: string (100g or 100ml)
-
-You may either return:
-- a JSON object: {"foods": [ ... ]}  OR
-- a JSON array: [ ... ] (just the list of food objects)
+IMPORTANT RULES:
+- Only extract values that are explicitly stated in the source
+- Use null for any nutrient not mentioned (do NOT estimate or guess)
+- All values must be per 100g or 100ml
+- Return JSON array: [{"name": "...", ...}, ...]
+- NO explanations, only JSON

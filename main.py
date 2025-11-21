@@ -1,48 +1,34 @@
-import asyncio
 import nest_asyncio
 from dotenv import load_dotenv
-from src.scrapers import FoodScraper
 from src.config import Settings
-from src.utils import OllamaSetup
+from src.orchestrator import run_agentic_pipeline
 
-# Load environment variables
 load_dotenv('config/.env')
-
-# Allow asyncio.run inside Jupyter if needed
 nest_asyncio.apply()
 
 
-async def main():
-    """Main entry point for the food scraping application"""
-    # Initialize settings
-    settings = Settings()
+def main():
+    settings = Settings(config_path="config/config.json")
     
-    # Setup Ollama (optional - comment out if already running)
-    # OllamaSetup.start_ollama_server()
-    # OllamaSetup.pull_model(settings.OLLAMA_MODEL)
+    urls = settings.urls
+    db_backends = settings.config.get("db_backends", ["mysql"])
     
-    # Initialize scraper
-    scraper = FoodScraper(settings)
+    for url in urls:
+        print(f"\n🚀 Processing: {url}")
+        state = run_agentic_pipeline(
+            url=url,
+            user_query=None,
+            db_backends=db_backends,
+            text_model=settings.OLLAMA_MODEL,
+        )
+        
+        print(f"\n✅ Scraped {len(state.merged_foods)} foods")
+        if state.db_results:
+            print(f"📊 DB Results: {state.db_results}")
     
-    # Run scraping
-    result = await scraper.scrape_food_data()
-    
-    if result:
-        print(f"\n✅ Successfully scraped {len(result.get('foods', []))} food items")
-        return result
-    else:
-        print("\n❌ Scraping failed")
-        return None
-
-
-def run_scraper():
-    """Synchronous wrapper for running the scraper"""
-    return asyncio.run(main())
+    return state
 
 
 if __name__ == "__main__":
-    data = run_scraper()
-    if data:
-        print("\n🎉 Scraping completed successfully!")
-    else:
-        print("\n💥 Scraping failed!")
+    result = main()
+    print("\n🎉 Pipeline completed!")
