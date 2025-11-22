@@ -151,3 +151,33 @@ def get_ollama_models():
     except Exception as e:
         return jsonify({"error": str(e)}), 500
     return jsonify({"models": models})
+
+@api_bp.route('/data/<int:id>', methods=['DELETE'])
+def delete_food_item(id):
+    item = FoodItem.query.get_or_404(id)
+    try:
+        db.session.delete(item)
+        db.session.commit()
+        return jsonify({"success": True})
+    except Exception as e:
+        db.session.rollback()
+        return jsonify({"error": str(e)}), 500
+
+@api_bp.route('/data/<int:id>', methods=['PUT'])
+def update_food_item(id):
+    item = FoodItem.query.get_or_404(id)
+    data = request.json
+    
+    try:
+        item.name = data.get('name', item.name)
+        item.calories = float(data.get('calories', item.calories))
+        item.protein = float(data.get('protein', item.protein))
+        item.carbs = float(data.get('carbs', item.carbs))
+        item.fats = float(data.get('fats', item.fats))
+        item.unit = data.get('unit', item.unit)
+        
+        db.session.commit()
+        return jsonify({"success": True})
+    except Exception as e:
+        db.session.rollback()
+        return jsonify({"error": str(e)}), 500
