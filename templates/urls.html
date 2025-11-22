@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="header">
+    <h1>Manage URLs</h1>
+    <button onclick="document.getElementById('addUrlModal').classList.remove('hidden')" class="btn-primary">Add
+        URL</button>
+</div>
+
+<div class="card">
+    <table>
+        <thead>
+            <tr>
+                <th>URL</th>
+                <th>Description</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="urlsTableBody">
+            {% for target in targets %}
+            <tr data-id="{{ target.id }}">
+                <td>{{ target.url }}</td>
+                <td>{{ target.description }}</td>
+                <td><span class="badge {{ 'active' if target.is_active else 'inactive' }}">{{ 'Active' if
+                        target.is_active else 'Inactive' }}</span></td>
+                <td>
+                    <button class="btn-danger btn-sm" onclick="deleteUrl({{ target.id }})">Delete</button>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- Modal -->
+<div id="addUrlModal" class="modal hidden">
+    <div class="modal-content">
+        <h2>Add New URL</h2>
+        <form id="addUrlForm">
+            <div class="form-group">
+                <label>URL</label>
+                <input type="url" name="url" required placeholder="https://example.com">
+            </div>
+            <div class="form-group">
+                <label>Description</label>
+                <input type="text" name="description" placeholder="e.g. Wikipedia Food List">
+            </div>
+            <div class="modal-actions">
+                <button type="button" onclick="document.getElementById('addUrlModal').classList.add('hidden')"
+                    class="btn-secondary">Cancel</button>
+                <button type="submit" class="btn-primary">Add</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

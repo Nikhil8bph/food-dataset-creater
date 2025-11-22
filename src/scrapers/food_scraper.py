@@ -114,6 +114,37 @@ class FoodScraper:
                 try:
                     dataset = FoodDataset(foods=[FoodNutrition(**f) for f in foods])
                     extracted_data = {"foods": [item.model_dump() for item in dataset.foods]}
+                    
+                    # Save to Database
+                    try:
+                        from ..database.db import db
+                        from ..models.db_models import FoodItem
+                        from flask import current_app
+                        
+                        # Check if we are in a Flask app context
+                        if current_app:
+                            with current_app.app_context():
+                                for item in dataset.foods:
+                                    food_item = FoodItem(
+                                        name=item.name,
+                                        calories=item.calories,
+                                        protein=item.protein,
+                                        carbs=item.carbs,
+                                        fats=item.fats,
+                                        unit=item.unit,
+                                        source_url=target_url
+                                    )
+                                    db.session.add(food_item)
+                                db.session.commit()
+                                print(f"[{datetime.now().strftime('%H:%M:%S')}] 💾 Saved {len(dataset.foods)} items to Database")
+                        else:
+                             print(f"[{datetime.now().strftime('%H:%M:%S')}] ⚠️ No Flask context, skipping DB save")
+
+                    except ImportError:
+                         print(f"[{datetime.now().strftime('%H:%M:%S')}] ⚠️ DB modules not found, skipping DB save")
+                    except Exception as e:
+                        print(f"[{datetime.now().strftime('%H:%M:%S')}] ❌ DB Save Error: {e}")
+
                 except Exception as e:
                     print(f"[{datetime.now().strftime('%H:%M:%S')}] ⚠️ Pydantic validation error:", e)
 

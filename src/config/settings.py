@@ -42,6 +42,14 @@ class Settings:
     @property
     def data_dir(self) -> str:
         return self.config.get("data_dir", "data")
+
+    # Database Settings
+    DB_TYPE: str = os.getenv("DB_TYPE", "sqlite")
+    DB_USER: str = os.getenv("DB_USER", "root")
+    DB_PASSWORD: str = os.getenv("DB_PASSWORD", "")
+    DB_HOST: str = os.getenv("DB_HOST", "localhost")
+    DB_PORT: str = os.getenv("DB_PORT", "3306")
+    DB_NAME: str = os.getenv("DB_NAME", "food_db")
     
     # File Output Settings
     OUTPUT_PREFIX: str = "food_data"

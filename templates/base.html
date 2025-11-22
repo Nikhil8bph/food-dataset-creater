@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Scraper AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>🍎 FoodAI</h2>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="/" class="{{ 'active' if request.path == '/' else '' }}">Dashboard</a></li>
+                    <li><a href="/urls" class="{{ 'active' if request.path == '/urls' else '' }}">URLs</a></li>
+                    <li><a href="/settings" class="{{ 'active' if request.path == '/settings' else '' }}">Settings</a></li>
+                </ul>
+            </nav>
+        </aside>
+        <main class="content">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

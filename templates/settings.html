@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="header">
+    <h1>Settings</h1>
+</div>
+
+<div class="card">
+    <form id="settingsForm">
+        <div class="form-group">
+            <label>Database Type</label>
+            <select name="db_type" disabled>
+                <option value="sqlite" {{ 'selected' if db_type=='sqlite' else '' }}>SQLite</option>
+                <option value="mysql" {{ 'selected' if db_type=='mysql' else '' }}>MySQL</option>
+            </select>
+            <small>Database type is set via environment variables.</small>
+        </div>
+
+        <div class="form-group">
+            <label>Ollama Model</label>
+            <select name="ollama_model" id="ollamaModelSelect">
+                {% for model in available_models %}
+                <option value="{{ model }}" {{ 'selected' if current_model==model else '' }}>{{ model }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <button type="submit" class="btn-primary">Save Settings</button>
+    </form>
+</div>
+{% endblock %}

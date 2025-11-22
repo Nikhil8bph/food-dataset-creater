@@ -1,7 +1,10 @@
 langchain-ollama>=1.0.0
-crawl4ai>=0.7.7
-playwright>=1.49.0
-pydantic>=2.10.0
-nest_asyncio>=1.5.0
+crawl4ai
+nest_asyncio
+python-dotenv
+pydantic
+flask
+flask-sqlalchemy
+pymysql
+jinja2
 pytest>=7.0.0
-python-dotenv>=1.0.0
